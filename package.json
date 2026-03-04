@@ -1,0 +1,25 @@
+{
+  "name": "larsen-evans-cazino",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "ensure-banners": "node scripts/ensure-banners.mjs",
+    "prebuild": "node scripts/ensure-banners.mjs",
+    "postinstall": "node scripts/ensure-banners.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "prettier-plugin-astro": "^0.14.1"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.1",
+    "@vite-pwa/astro": "^1.2.0",
+    "astro": "^5.17.1",
+    "lucide-astro": "^0.556.0",
+    "tailwindcss": "^4.2.1"
+  }
+}

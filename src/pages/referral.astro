@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FooterNav from '../components/FooterNav.astro';
+import { BETLABEL_REFERRAL_URL, BETLABEL_BANNER_PATHS } from '../config/affiliate';
+---
+
+<Layout title="Odporúčaj a zarábaj" description="Ako funguje BetLabel Príď s priateľom. Získajte svoj referral odkaz a bannery na zdieľanie.">
+	<main class="max-w-md mx-auto px-4 pt-8 pb-8">
+		<header class="mb-8">
+			<h1 class="text-3xl font-bold bg-linear-to-r from-primary to-primary-light bg-clip-text text-transparent">
+				Odporúčaj a zarábaj
+			</h1>
+			<p class="text-text-muted mt-2">
+				Pozvite priateľov do BetLabel – oni hrajú, vy dostanete percento z profitu. Viacúrovňová sieť (1.–4. úroveň).
+			</p>
+		</header>
+
+		<section class="glass-card p-6 mb-8">
+			<h2 class="text-lg font-semibold text-text mb-4">Ako to funguje</h2>
+			<ol class="space-y-4 text-sm text-text-muted">
+				<li class="flex gap-3">
+					<span class="shrink-0 w-8 h-8 rounded-full bg-primary/15 text-primary font-semibold flex items-center justify-center text-sm">1</span>
+					<span>Pozvite priateľov svojím odkazom (alebo bannermi na webe).</span>
+				</li>
+				<li class="flex gap-3">
+					<span class="shrink-0 w-8 h-8 rounded-full bg-primary/15 text-primary font-semibold flex items-center justify-center text-sm">2</span>
+					<span>Priatelia sa zaregistrujú, vložia a uzatvárajú stávky.</span>
+				</li>
+				<li class="flex gap-3">
+					<span class="shrink-0 w-8 h-8 rounded-full bg-primary/15 text-primary font-semibold flex items-center justify-center text-sm">3</span>
+					<span>Vy dostanete odmenu – na každej úrovni (1–4) isté percento z profitu BetLabel.</span>
+				</li>
+			</ol>
+			<p class="mt-4 text-xs text-text-muted">
+				Viac info: <a href="https://betlbl.com/sk/office/bringfriend" target="_blank" rel="noopener noreferrer nofollow" class="text-primary underline">betlbl.com/sk/office/bringfriend</a>
+			</p>
+		</section>
+
+		<section class="mb-8">
+			<h2 class="text-lg font-semibold text-text mb-4">Bannery na zdieľanie</h2>
+			<p class="text-text-muted text-sm mb-4">Umiestnite na svoj web alebo zdieľajte – každý klik vedie na registráciu v BetLabel.</p>
+			<div class="grid gap-4">
+				{BETLABEL_BANNER_PATHS.map((src) => (
+					<a
+						href={BETLABEL_REFERRAL_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="block glass-card overflow-hidden hover:shadow-lg transition-all"
+					>
+						<img
+							src={src}
+							alt="BetLabel - Odporúčaj a zarábaj"
+							class="w-full h-auto object-contain"
+							loading="lazy"
+						/>
+					</a>
+				))}
+			</div>
+		</section>
+
+		<!-- Kalkulačka -->
+		<section class="glass-card p-6 mb-8">
+			<h2 class="text-lg font-semibold text-text mb-4">Koľko môžem zarábať?</h2>
+			<p class="text-text-muted text-sm mb-4">Odhad na úrovni 1 (ilustračné percento – skutočné podmienky pozri v BetLabel).</p>
+			<div class="space-y-4">
+				<div>
+					<label class="block text-xs text-text-muted mb-1">Počet priateľov (úroveň 1)</label>
+					<input
+						type="range"
+						min="1"
+						max="20"
+						value="5"
+						class="w-full accent-primary"
+						id="ref-friends"
+					/>
+					<span class="text-sm font-semibold text-text" id="ref-friends-value">5</span>
+				</div>
+				<div>
+					<label class="block text-xs text-text-muted mb-1">Priemerný mesačný vklad na hráča (€)</label>
+					<input
+						type="range"
+						min="20"
+						max="500"
+						step="10"
+						value="100"
+						class="w-full accent-primary"
+						id="ref-deposit"
+					/>
+					<span class="text-sm font-semibold text-text" id="ref-deposit-value">100</span> €
+				</div>
+				<div class="pt-2 border-t border-border">
+					<p class="text-xs text-text-muted">Približne mesačne (pri cca 10% províii):</p>
+					<p class="text-2xl font-bold text-primary" id="ref-result">50 €</p>
+				</div>
+			</div>
+			<a
+				href={BETLABEL_REFERRAL_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="mt-6 flex items-center justify-center gap-2 w-full btn-primary py-3.5 rounded-2xl"
+			>
+				Získať svoj BetLabel odkaz
+			</a>
+		</section>
+
+		<section class="text-center">
+			<a
+				href={BETLABEL_REFERRAL_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex items-center justify-center gap-2 glass-card text-text font-semibold px-6 py-3 rounded-2xl transition-all hover:shadow-lg active:scale-[0.98]"
+			>
+				Hrať v BetLabel
+			</a>
+		</section>
+	</main>
+
+	<FooterNav currentPath="/referral" />
+
+	<script>
+		const friendsInput = document.getElementById('ref-friends') as HTMLInputElement;
+		const friendsValue = document.getElementById('ref-friends-value');
+		const depositInput = document.getElementById('ref-deposit') as HTMLInputElement;
+		const depositValue = document.getElementById('ref-deposit-value');
+		const resultEl = document.getElementById('ref-result');
+
+		const COMMISSION_PCT = 0.1; // 10% ilustračné
+
+		function update() {
+			if (!friendsInput || !friendsValue || !depositInput || !depositValue || !resultEl) return;
+			const friends = parseInt(friendsInput.value, 10);
+			const deposit = parseInt(depositInput.value, 10);
+			friendsValue.textContent = String(friends);
+			depositValue.textContent = String(deposit);
+			const approx = Math.round(friends * deposit * COMMISSION_PCT);
+			resultEl.textContent = approx + ' €';
+		}
+
+		friendsInput?.addEventListener('input', update);
+		depositInput?.addEventListener('input', update);
+		update();
+	</script>
+</Layout>

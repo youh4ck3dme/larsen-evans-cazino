@@ -1,0 +1,62 @@
+---
+import { Star, ChevronRight, ExternalLink } from 'lucide-astro';
+
+interface Props {
+  name: string;
+  logo: string;
+  rating: number;
+  bonus: string;
+  color: string;
+  url: string;
+  isNew?: boolean;
+}
+
+const { name, logo, rating, bonus, color, url, isNew } = Astro.props;
+---
+
+<div class="glass-card overflow-hidden group hover:shadow-lg transition-all duration-300">
+  <!-- Top Section with Logo and Rating -->
+  <div class="relative p-5 flex items-center justify-between">
+    {isNew && (
+      <div class="absolute top-3 left-3 bg-primary-light text-white text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase">
+        Novinka
+      </div>
+    )}
+
+    <div class="flex items-center gap-4">
+      <div class="w-16 h-16 rounded-2xl bg-background flex items-center justify-center p-2 border border-border group-hover:border-primary/30 transition-colors">
+        <img src={logo} alt={name} class="max-w-full max-h-full object-contain" />
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold text-text">{name}</h3>
+        <div class="flex items-center gap-1 text-gold mt-1">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Star size={12} fill={i < Math.floor(rating) ? "currentColor" : "none"} class={i < Math.floor(rating) ? "" : "text-text-muted/40"} />
+          ))}
+          <span class="text-xs text-text-muted ml-1">({rating.toFixed(1)})</span>
+        </div>
+      </div>
+    </div>
+
+    <a href={url} target="_blank" class="text-text-muted hover:text-primary transition-colors p-2 rounded-xl hover:bg-primary/5" aria-label="Otvoriť">
+      <ExternalLink size={20} />
+    </a>
+  </div>
+
+  <!-- Bonus Section -->
+  <div class="px-5 pb-5">
+    <div class="bg-background rounded-xl p-3 border border-border">
+      <p class="text-[10px] uppercase text-text-muted font-semibold tracking-widest">Vstupný Bonus</p>
+      <p class="text-lg font-semibold text-primary truncate">{bonus}</p>
+    </div>
+
+    <a
+      href={url}
+      target="_blank"
+      class="mt-4 flex items-center justify-center gap-2 w-full btn-primary py-3 rounded-2xl"
+    >
+      HRAŤ TERAZ
+      <ChevronRight size={18} />
+    </a>
+  </div>
+</div>

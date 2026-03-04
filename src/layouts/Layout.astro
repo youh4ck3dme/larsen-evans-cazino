@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+	ogImage?: string;
+}
+
+const { title, description, ogImage } = Astro.props;
+const metaDescription = description ?? 'Prémiová aplikácia pre slovenské kasína.';
+const imagePath = ogImage ?? '/pwa-512x512.png';
+const fullImageUrl = new URL(imagePath, Astro.url.origin).href;
+---
+
+<!doctype html>
+<html lang="sk">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title} | LARSEN EVANS</title>
+		<meta name="description" content={metaDescription} />
+		<meta property="og:title" content={`${title} | LARSEN EVANS`} />
+		<meta property="og:description" content={metaDescription} />
+		<meta property="og:image" content={fullImageUrl} />
+		<meta property="og:type" content="website" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	</head>
+	<body class="pb-24 min-h-screen">
+		<slot />
+	</body>
+</html>
+

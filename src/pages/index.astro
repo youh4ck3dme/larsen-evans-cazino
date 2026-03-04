@@ -1,0 +1,166 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CasinoCard from '../components/CasinoCard.astro';
+import FooterNav from '../components/FooterNav.astro';
+import { Search, Bell } from 'lucide-astro';
+import { BETLABEL_REFERRAL_URL, BETLABEL_BANNER_PATHS } from '../config/affiliate';
+
+const casinos = [
+  {
+    name: "Tipsport Kasíno",
+    logo: "https://www.tipsport.sk/favicon.ico",
+    rating: 4.9,
+    bonus: "100 freespins + 7 777 €",
+    color: "#0055A4",
+    url: "https://www.tipsport.sk/casino",
+    isNew: false
+  },
+  {
+    name: "Fortuna Vegas",
+    logo: "https://www.ifortuna.sk/favicon.ico",
+    rating: 4.8,
+    bonus: "444 freespins",
+    color: "#FDE047",
+    url: "https://www.ifortuna.sk/casino",
+    isNew: false
+  },
+  {
+    name: "Doxxbet Rio",
+    logo: "https://www.doxxbet.sk/favicon.ico",
+    rating: 4.7,
+    bonus: "75 freespins bez rizika",
+    color: "#FF0000",
+    url: "https://www.doxxbet.sk/sk/online-casino",
+    isNew: true
+  },
+  {
+    name: "Niké Svet hier",
+    logo: "https://www.nike.sk/favicon.ico",
+    rating: 4.6,
+    bonus: "50 freespins zadarmo",
+    color: "#FF8C00",
+    url: "https://www.nike.sk/svet-hier",
+    isNew: false
+  },
+  {
+    name: "BetLabel",
+    logo: "https://betlbl.com/favicon.ico",
+    rating: 4.5,
+    bonus: "Príď s priateľom – zarábaj s nami",
+    color: "#10B981",
+    url: BETLABEL_REFERRAL_URL,
+    isNew: false
+  }
+];
+---
+
+<Layout title="Najlepšie Slovenské Kasína" description="Prehľad overených slovenských kasín a bonusov. BetLabel referral program – odporúčaj a zarábaj.">
+	<main class="max-w-md mx-auto px-4 pt-8">
+		<!-- Header Section -->
+		<header class="flex items-center justify-between mb-8">
+			<div>
+				<p class="text-text-muted text-xs font-semibold uppercase tracking-widest">Vitajte v</p>
+				<h1 class="text-3xl font-bold bg-linear-to-r from-primary to-primary-light bg-clip-text text-transparent">
+					LARSEN EVANS
+				</h1>
+			</div>
+			<div class="flex gap-3">
+				<button class="p-2.5 rounded-2xl glass-card text-text-muted hover:text-text transition-colors" aria-label="Vyhľadať">
+					<Search size={20} />
+				</button>
+				<button class="p-2.5 rounded-2xl glass-card text-text-muted hover:text-text relative" aria-label="Notifikácie">
+					<Bell size={20} />
+					<span class="absolute top-0 right-0 w-2.5 h-2.5 bg-primary rounded-full border-2 border-surface"></span>
+				</button>
+			</div>
+		</header>
+
+		<!-- Hero Promo -->
+		<div class="glass-card p-6 mb-8 bg-linear-to-br from-primary/10 to-primary-light/5 relative overflow-hidden">
+			<div class="relative z-10">
+				<h2 class="text-xl font-semibold text-text mb-2">Dnešný TIP dňa</h2>
+				<p class="text-text-muted text-sm mb-4">Tipsport rozdáva 100 voľných točení pre každého nového hráča.</p>
+				<button class="bg-primary text-white font-semibold px-5 py-2.5 rounded-2xl text-sm transition-all shadow-md hover:shadow-lg active:scale-[0.98]">
+					ZÍSKAŤ BONUS
+				</button>
+			</div>
+			<div class="absolute -right-4 -bottom-4 opacity-15 pointer-events-none rotate-12">
+				<Search size={120} class="text-primary" />
+			</div>
+		</div>
+
+		<!-- List Section -->
+		<section class="space-y-6 mb-12">
+			<div class="flex items-center justify-between px-2">
+				<h3 class="text-lg font-semibold text-text">Overené Kasína</h3>
+				<span class="text-xs text-primary font-semibold uppercase">Zobraziť všetky</span>
+			</div>
+
+			<div class="grid gap-4">
+				{casinos.map((casino) => (
+					<CasinoCard {...casino} />
+				))}
+			</div>
+		</section>
+
+		<!-- Odporúčaj a zarábaj -->
+		<section class="space-y-4 mb-12">
+			<h3 class="text-lg font-semibold text-text px-2">Odporúčaj a zarábaj</h3>
+			<p class="text-text-muted text-sm px-2">
+				Pozvite priateľov do BetLabel – oni hrajú, vy dostanete odmenu. Viacúrovňový program (1.–4. úroveň).
+			</p>
+			<a
+				href={BETLABEL_REFERRAL_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="block glass-card overflow-hidden hover:shadow-lg transition-all duration-200"
+			>
+				<img
+					src={BETLABEL_BANNER_PATHS[0]}
+					alt="BetLabel - Odporúčaj a zarábaj"
+					class="w-full h-auto object-contain"
+					loading="lazy"
+				/>
+			</a>
+			<a
+				href={BETLABEL_REFERRAL_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="flex items-center justify-center gap-2 w-full btn-primary py-3.5 rounded-2xl"
+			>
+				Prejsť do BetLabel
+			</a>
+		</section>
+
+		<!-- Guides/Articles -->
+		<section class="mb-20">
+			<h3 class="text-lg font-semibold text-text mb-4 px-2">Ako začať?</h3>
+			<div class="flex gap-4 overflow-x-auto pb-4 scroll-hide px-2">
+				<div class="min-w-[200px] glass-card p-4 aspect-video flex flex-col justify-end bg-linear-to-t from-primary/20 to-transparent rounded-2xl">
+					<p class="font-semibold text-text">Ako overiť účet?</p>
+					<p class="text-xs text-text-muted">Kompletný návod na KYC</p>
+				</div>
+				<div class="min-w-[200px] glass-card p-4 aspect-video flex flex-col justify-end bg-linear-to-t from-primary/20 to-transparent rounded-2xl">
+					<p class="font-semibold text-text">Platobné metódy</p>
+					<p class="text-xs text-text-muted">Vklady cez SMS a Paysafe</p>
+				</div>
+				<a href="/referral" class="min-w-[200px] glass-card p-4 aspect-video flex flex-col justify-end bg-linear-to-t from-primary/20 to-transparent rounded-2xl hover:shadow-lg transition-all">
+					<p class="font-semibold text-text">Odporúčaj a zarábaj</p>
+					<p class="text-xs text-text-muted">BetLabel referral program</p>
+				</a>
+			</div>
+		</section>
+	</main>
+
+	<FooterNav currentPath="/" />
+</Layout>
+
+<style>
+	.scroll-hide::-webkit-scrollbar {
+		display: none;
+	}
+	.scroll-hide {
+		-ms-overflow-style: none;
+		scrollbar-width: none;
+	}
+</style>

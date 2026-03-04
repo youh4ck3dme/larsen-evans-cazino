@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  /* Bio green palette – prírodné, čisté */
+  --color-primary: #2E7D32;
+  --color-primary-light: #4CAF50;
+  --color-primary-dark: #1B5E20;
+  --color-secondary: #66BB6A;
+  --color-accent: #81C784;
+  --color-background: #F1F8F4;
+  --color-background-deep: #E8F5E9;
+  --color-surface: #FFFFFF;
+  --color-card: #FFFFFF;
+  --color-text: #1B2E1F;
+  --color-text-muted: #5A6B5C;
+  --color-gold: #F9A825;
+  --color-border: rgba(46, 125, 50, 0.12);
+  --color-shadow: rgba(46, 125, 50, 0.08);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "Helvetica Neue", "Outfit", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply antialiased font-sans select-none touch-manipulation text-text;
+    background: linear-gradient(165deg, var(--color-background) 0%, var(--color-background-deep) 50%, #E0F2E4 100%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight text-text;
+  }
+}
+
+@layer components {
+  /* Apple-style cards: biele, jemný tieň, veľké zaoblenie */
+  .glass-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 2px 16px var(--color-shadow), 0 1px 3px rgba(0, 0, 0, 0.04);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+  }
+
+  .btn-primary {
+    @apply font-semibold py-3 px-6 rounded-2xl transition-all duration-200 active:scale-[0.98];
+    background: linear-gradient(180deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+    color: white;
+    box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+  }
+}
+
+/* Apple-style scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background-deep);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(46, 125, 50, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(46, 125, 50, 0.4);
+}

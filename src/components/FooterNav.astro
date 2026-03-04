@@ -1,0 +1,35 @@
+---
+import { Home, Trophy, Gift, Share2, Menu } from 'lucide-astro';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navItems = [
+  { icon: Home, label: 'Casino', href: '/' },
+  { icon: Trophy, label: 'Top Výhry', href: '/wins' },
+  { icon: Gift, label: 'Bonusy', href: '/bonuses', highlight: true },
+  { icon: Share2, label: 'Odporúčaj', href: '/referral' },
+  { icon: Menu, label: 'Viac', href: '/menu' },
+];
+---
+
+<nav class="fixed bottom-0 left-0 right-0 z-50 px-4 pb-6 pt-2">
+  <div class="glass-card flex items-center justify-around p-3 shadow-xl">
+    {navItems.map((item) => {
+      const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+      return (
+      <a
+        href={item.href}
+        class={`flex flex-col items-center gap-1 group transition-colors ${isActive ? 'text-primary' : 'text-text-muted hover:text-text'}`}
+      >
+        <div class={`p-2.5 rounded-2xl transition-all ${item.highlight && !isActive ? 'bg-primary text-white scale-110 -translate-y-2 shadow-lg' : isActive ? 'bg-primary/15' : 'group-active:scale-95'}`}>
+          <item.icon size={24} stroke-width={isActive ? 2.5 : 2} />
+        </div>
+        {!item.highlight && <span class="text-[10px] font-semibold uppercase tracking-wider">{item.label}</span>}
+      </a>
+    );})}
+  </div>
+</nav>
